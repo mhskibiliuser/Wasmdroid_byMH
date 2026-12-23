@@ -67,11 +67,14 @@ async function proxyAsset(request, filename) {
     headers,
     redirect: "follow",
   });
-  return isolated(upstream, {
+  const extra = {
     "Cache-Control": "public, max-age=31536000, immutable",
-    "Accept-Ranges": upstream.headers.get("Accept-Ranges") || "bytes",
     "Content-Type": "application/octet-stream",
-  });
+  };
+  if (upstream.status === 206 || upstream.headers.get("Accept-Ranges") === "bytes") {
+    extra["Accept-Ranges"] = "bytes";
+  }
+  return isolated(upstream, extra);
 }
 
 async function proxyPage(request, env) {
