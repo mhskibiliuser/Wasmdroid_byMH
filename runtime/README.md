@@ -1,22 +1,23 @@
 # Self-hosted WasmDroid runtime
 
-This folder contains the separate runtime delivery path for the dashboard.
+The runtime is deployed as a Cloudflare Pages project named `wasmdroid-runtime`.
 
-- GitHub Actions downloads the official WasmDroid v0.0.1 local-run page archive and publishes the unpacked page to GitHub Pages.
-- The Cloudflare Worker in `worker.mjs` fronts that page, adds COOP/COEP isolation headers, streams the Android image and snapshot assets from the public GitHub Release, and provides a TCP-only Wisp v1 relay.
-- No R2 bucket is used.
+- The Pages build downloads the official WasmDroid v0.0.1 local-run page archive and unpacks it.
+- The archive includes the browser page and its compiled WebAssembly/kernel/graphics assets.
+- The Pages Worker adds cross-origin isolation headers, streams the Android system image and snapshot files from the public GitHub Release, and provides a TCP-only Wisp v1 relay.
+- No R2 bucket or payment card is required.
 
 ## Known constraints
 
-- The prebuilt local-run page is based on WasmDroid v7 / Android 17, not the current v11 hosted page.
+- This prebuilt local-run page is based on WasmDroid v7 / Android 17, not the current v11 hosted page.
 - The Cloudflare Workers Wisp relay supports TCP to ports 80 and 443 only; it does not provide UDP.
-- The Worker permits up to five concurrent TCP streams per WebSocket because of the free Workers connection budget.
-- GitHub Release assets are public. The runtime page and phone data stay in the browser's local storage.
-- The Worker must be deployed as `wasmdroid-runtime` with the `workers.dev` subdomain enabled. The Pages workflow publishes the source page under the repository's GitHub Pages path.
+- The relay limits each WebSocket to five concurrent TCP streams to stay within the free Workers connection budget.
+- GitHub Release assets are public. Android phone state is kept in the user's browser storage.
+- The dashboard remains on Bolt; the runtime is served separately from `wasmdroid-runtime.pages.dev`.
 
 ## Smoke tests
 
 - `GET /healthz` should return `ok`.
-- `GET /` should return the Android page with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
+- `GET /` should return the Android page with COOP/COEP isolation headers.
 - A request to the Android image with `Range: bytes=0-1023` should return `206` and `Content-Range`.
 - The page should show JSPI/WebGL2 as supported and start Android 17.
