@@ -1,14 +1,10 @@
-// The real Android runtime DroidCloud launches, and what it genuinely supports.
-// These values come from the WasmDroid project itself (README, releases.json), not from us.
-// The emulator's own page, pinned to the release whose build a saved phone resumes on.
-// The root of that site IS the emulator interface (its phone stage and Start button),
-// not a separate marketing page.
+// The dashboard currently opens the official hosted WasmDroid runtime.
+// It does not yet host the runtime assets itself or provision a cloud VM.
 export const WASMDROID_URL = 'https://wasmdroid.dev/v11/';
 export const WASMDROID_REPO = 'https://github.com/Aditya1404Sal/wasmdroid';
 export const WASMDROID_LICENSE = 'https://wasmdroid.dev/legal';
 
 export const RUNTIME_RELEASE = 'v11';
-export const RUNTIME_RELEASE_DATE = '2026-12-21';
 
 export interface VersionInfo {
   version: 15 | 16 | 17;
@@ -17,9 +13,9 @@ export interface VersionInfo {
 }
 
 export const ANDROID_VERSIONS: VersionInfo[] = [
-  { version: 15, lineages: 'LineageOS 22.2', note: 'Joining the runtime in v10.1.' },
-  { version: 16, lineages: 'LineageOS 23.2', note: 'Stable in the runtime since launch.' },
-  { version: 17, lineages: 'LineageOS 24', note: 'The runtime\'s first version, most tested.' },
+  { version: 15, lineages: 'LineageOS 22.2', note: 'Choose this version in WasmDroid after launch.' },
+  { version: 16, lineages: 'LineageOS 23.2', note: 'Choose this version in WasmDroid after launch.' },
+  { version: 17, lineages: 'LineageOS 24', note: 'Choose this version in WasmDroid after launch.' },
 ];
 
 export interface RuntimeFacts {
@@ -32,26 +28,26 @@ export interface RuntimeFacts {
 }
 
 export const RUNTIME_FACTS: RuntimeFacts = {
-  ram: '2048 MB of memory for the phone, plus the browser\'s own',
+  ram: 'The virtual phone uses about 2048 MB, in addition to the browser itself.',
   download:
-    'about 400 MB before Start, the rest streams in after (once per browser, checked by SHA-256)',
-  boot: 'the phone is ready to touch about 2.6 seconds after Start',
-  browsers: 'Chrome, Edge, Firefox or Opera on a computer; Chrome on Android. No iPhone or iPad.',
+    'The first visit downloads large runtime and phone assets. Exact size depends on the selected phone and release; use Wi-Fi if possible.',
+  boot: 'Startup time depends on the device, browser, graphics support and cached assets. No fixed boot-time guarantee.',
+  browsers:
+    'The project checks for required browser features including JSPI and WebGL2. Its README lists Chrome, Edge, Firefox or Opera on computers, and Chrome on Android. iPhone and iPad are not supported.',
   supported: [
-    'Real Android: the Linux kernel as WebAssembly running LineageOS, not an emulator skin',
-    'Touch and keyboard on the phone\'s screen',
-    'Install .apk files and app bundles (.apks, .xapk, .apkm)',
-    'File import into the phone\'s Download folder and export back out (up to 1 GB per save)',
-    'Save the phone in the browser and continue it later; one saved phone per Android version',
-    'A root terminal beside the phone',
-    'Internet in the phone through the runtime\'s relay (TCP to web ports, up to 3 MB/s) or your own relay',
-    'Google Play services through microG; apps via Aurora Store',
-    'Restart Android from the runtime\'s own controls',
+    'A real Android/LineageOS environment running locally in the browser through WebAssembly; this is not a streamed cloud phone.',
+    'Install compatible arm64 APKs. App compatibility varies.',
+    'Add files to the phone and export files or folders from it; exported saves are limited to 1 GB.',
+    'Saved phone state is kept by the runtime in that browser. Dashboard device records are separate from the phone itself.',
+    'Up to 8 phones in separate tabs in one browser, subject to the runtime limits.',
+    'Internet through the project's relay: TCP to web ports, no UDP, with a per-visitor speed limit.',
   ],
   unsupported: [
-    'No shutdown-and-power-off control: the runtime pauses with the tab. Closing the tab is the off switch.',
-    'No embedding, verified: the runtime\'s server sends Cross-Origin-Resource-Policy: same-origin and requires cross-origin isolation (WebAssembly threads), so a browser refuses to run it inside another page\'s frame. The phone needs its own tab.',
-    'No choosing the Android version by link: pick it in the runtime\'s own pre-start chooser after launching.',
-    'arm64 apps only',
+    'This dashboard currently opens the official WasmDroid site in a new tab; it does not self-host the emulator yet.',
+    'The saved Android version, CPU and screen choices in this dashboard are labels only. Select the actual configuration in WasmDroid.',
+    'Only arm64 apps are supported; x86 and x86_64-only apps will not run.',
+    'iPhone and iPad are not supported. The phone needs WebGL2, JSPI and substantial browser memory.',
+    'The public relay does not provide unrestricted networking: UDP is unavailable and only web-port TCP traffic is supported.',
+    'The runtime cannot be embedded in this dashboard because its cross-origin isolation requirements prevent normal iframe embedding.',
   ],
 };
