@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MonitorSmartphone, Plus, RefreshCw, Server } from 'lucide-react';
+import { MonitorSmartphone, Plus, RefreshCw, Smartphone } from 'lucide-react';
 import { listDevices, type Device } from '@/lib/devices';
 import { DeviceCard } from '@/components/DeviceCard';
 import { CreateDeviceModal } from '@/components/CreateDeviceModal';
@@ -74,7 +74,7 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <StatCard
-            icon={<Server className="h-4 w-4 text-lime-400" />}
+            icon={<Smartphone className="h-4 w-4 text-lime-400" />}
             label="Devices"
             value={String(devices.length)}
             hint="saved in this browser"
