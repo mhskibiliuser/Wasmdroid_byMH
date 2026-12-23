@@ -48,7 +48,7 @@ export default function App() {
             <div>
               <h1 className="text-lg font-semibold">DroidCloud</h1>
               <p className="text-xs text-zinc-400">
-                Browser-based Android launcher · WasmDroid
+                Self-hosted Android 17 · WasmDroid
               </p>
             </div>
           </div>
@@ -87,16 +87,16 @@ export default function App() {
           />
           <StatCard
             icon={<span className="neon-lime text-sm font-bold">A</span>}
-            label="Android versions"
+            label="Saved Android labels"
             value={String(versions)}
-            hint="15, 16 and 17 available"
+            hint="this runtime includes Android 17 only"
           />
         </section>
 
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl">Your devices</h2>
           <p className="text-sm text-zinc-400">
-            Each device opens the official WasmDroid runtime in a separate tab
+            Each device opens your self-hosted WasmDroid runtime in a separate tab
           </p>
         </div>
 
@@ -139,8 +139,8 @@ export default function App() {
 
       <footer className="border-t border-zinc-800/80 py-6">
         <div className="mx-auto max-w-7xl px-4 text-xs text-zinc-500 sm:px-6">
-          This dashboard is not a cloud VM and does not currently self-host the emulator. Android runs
-          locally in your browser through the official WasmDroid project. Android is a trademark
+          This is a browser-based Android 17 emulator, not a streamed cloud phone. The runtime is served
+          separately from Cloudflare Pages; the phone itself runs in your browser. Android is a trademark
           of Google LLC.
         </div>
       </footer>
