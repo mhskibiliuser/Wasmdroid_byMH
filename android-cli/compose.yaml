@@ -1,0 +1,22 @@
+services:
+  android:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wasmdroid-android-cli
+    devices:
+      - /dev/kvm:/dev/kvm
+    environment:
+      VNC_PASSWORD: ${VNC_PASSWORD:?Set VNC_PASSWORD in your environment}
+    ports:
+      # Bind locally by default. Put behind an HTTPS/authenticated proxy for remote access.
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - android-sdk:/opt/android-sdk
+      - android-home:/root/.android
+    restart: unless-stopped
+
+volumes:
+  android-sdk:
+  android-home:
