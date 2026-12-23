@@ -21,7 +21,6 @@ import {
   WASMDROID_LICENSE,
   RUNTIME_FACTS,
   RUNTIME_RELEASE,
-  RUNTIME_RELEASE_DATE,
 } from '@/lib/runtime';
 
 export function DeviceDetailsModal({
@@ -55,7 +54,13 @@ export function DeviceDetailsModal({
   };
 
   const launch = async () => {
-    window.open(WASMDROID_URL, '_blank', 'noopener,noreferrer');
+    // Open synchronously inside the click handler so popup blockers can allow it.
+    const runtimeTab = window.open(WASMDROID_URL, '_blank');
+    if (!runtimeTab) {
+      setError('The browser blocked the new tab. Allow pop-ups for this dashboard, then try again.');
+      return;
+    }
+    runtimeTab.opener = null;
     await patch({ status: 'running', last_started_at: new Date().toISOString() });
   };
 
@@ -110,7 +115,7 @@ export function DeviceDetailsModal({
               </div>
             )}
             <p className="mt-1 text-sm text-zinc-400">
-              Android {device.android_version} · {device.resolution}p · {device.cpu_count} CPUs
+              Saved preference: Android {device.android_version} · {device.resolution}p · {device.cpu_count} CPUs (not applied automatically)
             </p>
           </div>
           <button
@@ -126,10 +131,10 @@ export function DeviceDetailsModal({
         <div className="neon-glow mb-6 rounded-xl border border-lime-400/30 bg-lime-400/5 p-5">
           <h3 className="mb-1 text-lime-400">Launch this phone</h3>
           <p className="mb-4 text-sm text-zinc-300">
-            Opens the Android emulator's own screen in a new tab — its phone stage and Start
-            button, not a website homepage. Pick Android {device.android_version} in its
-            chooser, then press Start. Your phone saves in that browser and continues where
-            you left off.
+            Opens the official WasmDroid runtime in a separate tab. Choose Android {device.android_version}
+            there (the dashboard cannot preselect it), configure the phone and press Start.
+            WasmDroid stores the actual phone in that browser; this dashboard only stores its
+            device label and saved preferences.
           </p>
           <button
             onClick={launch}
@@ -140,8 +145,8 @@ export function DeviceDetailsModal({
             Open the emulator
           </button>
           <p className="mt-3 text-xs text-zinc-500">
-            First launch downloads about 400 MB; later visits start instantly. The phone
-            needs 2 GB of memory and a desktop Chrome, Edge, Firefox or Opera tab.
+            The first visit downloads substantial assets; the exact size varies. Allow roughly 2 GB
+            for the virtual phone plus browser memory. Use a supported browser with WebGL2 and JSPI.
           </p>
         </div>
 
@@ -247,7 +252,7 @@ export function DeviceDetailsModal({
           >
             WasmDroid
           </a>{' '}
-          runtime, release {RUNTIME_RELEASE} ({RUNTIME_RELEASE_DATE}), MIT licensed — an
+          runtime, release {RUNTIME_RELEASE}, MIT licensed — an
           independent project, not affiliated with Google or LineageOS.{' '}
           <a
             href={WASMDROID_LICENSE}
