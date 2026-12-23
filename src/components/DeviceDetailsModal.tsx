@@ -128,7 +128,7 @@ export function DeviceDetailsModal({
 
         {/* Launch */}
         <div className="neon-glow mb-6 rounded-xl border border-lime-400/30 bg-lime-400/5 p-5">
-          <h3 className="mb-1 text-lime-400">Launch this phone</h3>
+          <h3 className="mb-1 text-lime-400">Open WasmDroid</h3>
           <p className="mb-4 text-sm text-zinc-300">
             Opens the official WasmDroid runtime in a separate tab. Choose Android {device.android_version}
             there (the dashboard cannot preselect it), configure the phone and press Start.
