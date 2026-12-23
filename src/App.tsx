@@ -81,9 +81,9 @@ export default function App() {
           />
           <StatCard
             icon={<MonitorSmartphone className="h-4 w-4 text-lime-400" />}
-            label="Launched"
+            label="Opened before"
             value={String(running)}
-            hint="opened from this dashboard"
+            hint="launch history only"
           />
           <StatCard
             icon={<span className="neon-lime text-sm font-bold">A</span>}
