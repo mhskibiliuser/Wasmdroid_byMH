@@ -63,3 +63,7 @@ The earlier Supabase migration granted anonymous visitors shared read/write/dele
 ## License and attribution
 
 DroidCloud dashboard code is maintained in this repository. WasmDroid is an independent project; see its repository and legal page for its license and third-party attributions. Android is a trademark of Google LLC.
+
+## Holtdroid experiment (separate runtime)
+
+A browser-based Android container experiment is available under [holtdroid/](holtdroid/README.md). It adapts the upstream Holtdroid + redroid stack and requires a dedicated Linux host with binderfs and Docker. It cannot run on the current 256 MB HOKAS Node.js service. The compose port is loopback-only because the included upstream config has authentication disabled. This deployment has not been boot-tested on a binderfs-capable host. WasmDroid remains unchanged.
