@@ -130,10 +130,9 @@ export function DeviceDetailsModal({
         <div className="neon-glow mb-6 rounded-xl border border-lime-400/30 bg-lime-400/5 p-5">
           <h3 className="mb-1 text-lime-400">Open WasmDroid</h3>
           <p className="mb-4 text-sm text-zinc-300">
-            Opens the official WasmDroid runtime in a separate tab. Choose Android {device.android_version}
-            there (the dashboard cannot preselect it), configure the phone and press Start.
-            WasmDroid stores the actual phone in that browser; this dashboard only stores its
-            device label and saved preferences.
+            Opens your self-hosted WasmDroid runtime in a separate tab. This packaged build includes Android 17 only.
+            The saved Android version, CPU and screen settings here are labels; choose the actual phone preset
+            in the runtime and press Start. The phone itself is stored in that browser.
           </p>
           <button
             onClick={launch}
@@ -144,8 +143,8 @@ export function DeviceDetailsModal({
             Open the emulator
           </button>
           <p className="mt-3 text-xs text-zinc-500">
-            The first visit downloads substantial assets; the exact size varies. Allow roughly 2 GB
-            for the virtual phone plus browser memory. Use a supported browser with WebGL2 and JSPI.
+            The first run downloads about 1.3 GB of runtime and phone data. Allow roughly 2 GB of memory
+            for the virtual phone plus browser overhead. Use a supported browser with WebGL2 and JSPI.
           </p>
         </div>
 
@@ -181,7 +180,7 @@ export function DeviceDetailsModal({
             </li>
             <li className="flex items-start gap-2">
               <Wifi className="mt-0.5 h-4 w-4 shrink-0 text-lime-400/70" />
-              Internet via the runtime's relay, or your own private relay
+              Internet via the self-hosted TCP relay (ports 80 and 443 only; no UDP)
             </li>
             <li className="flex items-start gap-2">
               <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-lime-400/70" />
