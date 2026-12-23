@@ -53,7 +53,7 @@ export function CreateDeviceModal({
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-lime-400/30 bg-lime-400/10">
               <Smartphone className="h-4 w-4 text-lime-400" />
             </div>
-            <h2 className="text-lg">New virtual phone</h2>
+            <h2 className="text-lg">New device shortcut</h2>
           </div>
           <button
             onClick={onClose}
@@ -81,7 +81,7 @@ export function CreateDeviceModal({
           </div>
 
           <div>
-            <span className="mb-1.5 block text-sm text-zinc-300">Android version</span>
+            <span className="mb-1.5 block text-sm text-zinc-300">Preferred Android version (choose again in WasmDroid)</span>
             <div className="grid grid-cols-3 gap-2">
               {ANDROID_VERSIONS.map((v) => (
                 <button
@@ -108,7 +108,7 @@ export function CreateDeviceModal({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <span className="mb-1.5 block text-sm text-zinc-300">CPUs</span>
+              <span className="mb-1.5 block text-sm text-zinc-300">CPU preference (not applied)</span>
               <div className="flex gap-2">
                 {([4, 8] as const).map((c) => (
                   <button
@@ -126,7 +126,7 @@ export function CreateDeviceModal({
               </div>
             </div>
             <div>
-              <span className="mb-1.5 block text-sm text-zinc-300">Screen</span>
+              <span className="mb-1.5 block text-sm text-zinc-300">Screen preference (not applied)</span>
               <div className="flex gap-2">
                 {(['1080', '1440'] as const).map((r) => (
                   <button
@@ -163,7 +163,7 @@ export function CreateDeviceModal({
               disabled={creating}
               className="neon-glow rounded-lg bg-lime-400 px-5 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-lime-300 disabled:opacity-50"
             >
-              {creating ? 'Creating…' : 'Create device'}
+              {creating ? 'Creating…' : 'Create shortcut'}
             </button>
           </div>
         </div>
