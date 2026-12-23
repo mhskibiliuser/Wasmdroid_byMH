@@ -1,7 +1,5 @@
 import { connect } from "cloudflare:sockets";
 
-const PAGE_ORIGIN = "https://mhskibiliuser.github.io";
-const PAGE_PREFIX = "/Wasmdroid_byMH";
 const RELEASE_ORIGIN = "https://github.com/Aditya1404Sal/wasmdroid/releases/download/v0.0.1/";
 const IMAGE_NAME = "android-25b3694716302df8.erofs";
 const SNAPSHOTS = new Set([
@@ -76,19 +74,9 @@ async function proxyAsset(request, filename) {
   });
 }
 
-async function proxyPage(request, url) {
-  const path = url.pathname === "/" ? "/index.html" : url.pathname;
-  const target = new URL(PAGE_PREFIX + path + url.search, PAGE_ORIGIN);
-  const headers = new Headers();
-  for (const name of ["range", "if-range", "if-none-match", "if-modified-since"]) {
-    const value = request.headers.get(name);
-    if (value) headers.set(name, value);
-  }
-  const upstream = await fetch(target, {
-    method: request.method,
-    headers,
-    redirect: "follow",
-  });
+async function proxyPage(request, env) {
+  const upstream = await env.ASSETS.fetch(request);
+  const path = new URL(request.url).pathname;
   return isolated(upstream, {
     "Cache-Control": path.endsWith(".html") || path === "/releases.json" ? "no-cache" : "public, max-age=3600",
   });
@@ -242,7 +230,7 @@ function wispResponse(request) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/healthz") {
       return new Response("ok\n", { headers: { ...ISOLATION, "Content-Type": "text/plain; charset=utf-8" } });
@@ -269,7 +257,7 @@ export default {
     }
 
     try {
-      return await proxyPage(request, url);
+      return await proxyPage(request, env);
     } catch {
       return new Response("Runtime asset could not be fetched", {
         status: 502,
