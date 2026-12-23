@@ -6,7 +6,6 @@ import {
   Pencil,
   Check,
   Download,
-  Upload,
   Package,
   Wifi,
   Terminal,
@@ -174,7 +173,7 @@ export function DeviceDetailsModal({
           <ul className="grid grid-cols-1 gap-2 text-sm text-zinc-400 sm:grid-cols-2">
             <li className="flex items-start gap-2">
               <Package className="mt-0.5 h-4 w-4 shrink-0 text-lime-400/70" />
-              Drop a .apk or bundle (.apks/.xapk/.apkm) on the phone to install it
+              Use WasmDroid's APK install control for compatible arm64 APK files
             </li>
             <li className="flex items-start gap-2">
               <Download className="mt-0.5 h-4 w-4 shrink-0 text-lime-400/70" />
@@ -186,7 +185,7 @@ export function DeviceDetailsModal({
             </li>
             <li className="flex items-start gap-2">
               <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-lime-400/70" />
-              A root terminal sits beside the phone
+              The runtime provides a terminal alongside the phone
             </li>
           </ul>
         </div>
