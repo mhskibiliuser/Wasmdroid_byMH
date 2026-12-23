@@ -22,7 +22,7 @@ export function DeviceCard({ device, onOpen }: { device: Device; onOpen: () => v
           <span
             className={`h-1.5 w-1.5 rounded-full ${running ? 'bg-lime-400' : 'bg-zinc-500'}`}
           />
-          {running ? 'Running' : 'Stopped'}
+          {running ? 'Launched' : 'Not launched'}
         </span>
       </div>
 
