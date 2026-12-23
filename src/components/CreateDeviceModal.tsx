@@ -81,8 +81,8 @@ export function CreateDeviceModal({
           </div>
 
           <div>
-            <span className="mb-1.5 block text-sm text-zinc-300">Preferred Android version (choose again in WasmDroid)</span>
-            <div className="grid grid-cols-3 gap-2">
+            <span className="mb-1.5 block text-sm text-zinc-300">Android version (this runtime includes Android 17 only)</span>
+            <div className="grid grid-cols-1 gap-2">
               {ANDROID_VERSIONS.map((v) => (
                 <button
                   key={v.version}
