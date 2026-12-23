@@ -40,7 +40,7 @@ export const RUNTIME_FACTS: RuntimeFacts = {
     'Add files to the phone and export files or folders from it; exported saves are limited to 1 GB.',
     'Saved phone state is kept by the runtime in that browser. Dashboard device records are separate from the phone itself.',
     'Up to 8 phones in separate tabs in one browser, subject to the runtime limits.',
-    'Internet through the project's relay: TCP to web ports, no UDP, with a per-visitor speed limit.',
+    'Internet through the project relay: TCP to web ports, no UDP, with a per-visitor speed limit.',
   ],
   unsupported: [
     'This dashboard currently opens the official WasmDroid site in a new tab; it does not self-host the emulator yet.',
