@@ -48,7 +48,7 @@ export default function App() {
             <div>
               <h1 className="text-lg font-semibold">DroidCloud</h1>
               <p className="text-xs text-zinc-400">
-                Android cloud phones on the WasmDroid WebAssembly runtime
+                Browser-based Android launcher · WasmDroid
               </p>
             </div>
           </div>
@@ -77,13 +77,13 @@ export default function App() {
             icon={<Server className="h-4 w-4 text-lime-400" />}
             label="Devices"
             value={String(devices.length)}
-            hint="saved in this workspace"
+            hint="saved in this browser"
           />
           <StatCard
             icon={<MonitorSmartphone className="h-4 w-4 text-lime-400" />}
-            label="Running"
+            label="Launched"
             value={String(running)}
-            hint="launched in a browser tab"
+            hint="opened from this dashboard"
           />
           <StatCard
             icon={<span className="neon-lime text-sm font-bold">A</span>}
@@ -96,7 +96,7 @@ export default function App() {
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl">Your devices</h2>
           <p className="text-sm text-zinc-400">
-            Each device opens the real Android runtime in its own tab
+            Each device opens the official WasmDroid runtime in a separate tab
           </p>
         </div>
 
@@ -118,7 +118,7 @@ export default function App() {
             <MonitorSmartphone className="mx-auto mb-4 h-10 w-10 text-zinc-600" />
             <h3 className="mb-1">No devices yet</h3>
             <p className="mb-6 text-sm text-zinc-400">
-              Create your first Android cloud phone to get started.
+              Create a device shortcut and saved preferences for the browser runtime.
             </p>
             <button
               onClick={() => setShowCreate(true)}
@@ -139,8 +139,9 @@ export default function App() {
 
       <footer className="border-t border-zinc-800/80 py-6">
         <div className="mx-auto max-w-7xl px-4 text-xs text-zinc-500 sm:px-6">
-          Android runs on the WasmDroid runtime — an independent open-source project, not
-          affiliated with Google or LineageOS. Android is a trademark of Google LLC.
+          This dashboard is not a cloud VM and does not currently self-host the emulator. Android runs
+          locally in your browser through the official WasmDroid project. Android is a trademark
+          of Google LLC.
         </div>
       </footer>
 
