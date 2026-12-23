@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Copy, ExternalLink, MonitorSmartphone, Server, ShieldAlert } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ExternalLink, MonitorSmartphone, Server, ShieldAlert } from 'lucide-react';
 
 const STORAGE_KEY = 'droidcloud.holtdroid.url.v1';
 
