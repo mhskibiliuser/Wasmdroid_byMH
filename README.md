@@ -31,6 +31,10 @@ After connecting the GitHub repository, use the repository root as the applicati
 - The dashboard does not automatically apply its saved CPU or screen preferences. Choose the actual preset in the runtime and press Start.
 - The runtime cannot be embedded in an iframe because it requires cross-origin isolation.
 
+## Android CLI experiment (separate runtime)
+
+A separate, experimental Android CLI runner has been added under [`android-cli/`](android-cli/README.md). It is intentionally isolated from the existing WasmDroid/HOKAS runtime. It requires a Linux x86-64 host with Docker and working KVM; the current 256 MB HOKAS instance is not suitable. The runner has not yet been integration-tested on a KVM host. See its README for the hosted-device fallback and usage limits.
+
 ## Run locally
 
 Requires Node.js 26 or later.
