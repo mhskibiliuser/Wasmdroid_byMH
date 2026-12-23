@@ -135,7 +135,7 @@ function websocket(req,socket,head) {
   let buf=Buffer.from(head||[]), ended=false, fragments=[],fragOpcode=0;
   const streams=new Map();
   const send=(data,opcode=2)=>{if(ended||socket.destroyed)return;const b=Buffer.from(data);let h;if(b.length<126){h=Buffer.from([0x80|opcode,b.length]);}else if(b.length<65536){h=Buffer.alloc(4);h[0]=0x80|opcode;h[1]=126;h.writeUInt16BE(b.length,2);}else{h=Buffer.alloc(10);h[0]=0x80|opcode;h[1]=127;h.writeBigUInt64BE(BigInt(b.length),2);}socket.write(Buffer.concat([h,b]));};
-  const closeStream=(id,reason=2)=>{const s=streams.get(id);if(!s)return;streams.delete(id);s.destroy();send(packet(4,id,Buffer.from([reason])));};
+  const closeStream=(id,reason=2)=>{const state=streams.get(id);if(!state)return;streams.delete(id);state.socket.destroy();send(packet(4,id,Buffer.from([reason])));};
   const shutdown=()=>{if(ended)return;ended=true;for(const s of streams.values())s.destroy();streams.clear();socket.destroy();};
   function handleMessage(m) {
     if(m.length<5)return;const type=m[0],id=m.readUInt32LE(1),s=streams.get(id);
@@ -154,7 +154,7 @@ function websocket(req,socket,head) {
       })();return;
     }
     if(!s)return;
-    if(type===2){const data=m.subarray(5);if(data.length)s.write(data);send(packet(3,id,Buffer.from([CREDIT&255,CREDIT>>8,0,0])));}
+    if(type===2){const data=m.subarray(5);if(data.length)s.socket.write(data);if(++s.used>=CREDIT/2){s.used=0;send(packet(3,id,Buffer.from([CREDIT&255,CREDIT>>8,0,0])));}}
     else if(type===4)closeStream(id,2);
   }
   function parse() {
