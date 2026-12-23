@@ -2,37 +2,47 @@
 
 DroidCloud is a browser-based dashboard for keeping named shortcuts and preferences for a self-hosted [WasmDroid](https://github.com/Aditya1404Sal/wasmdroid) runtime.
 
-## Runtime deployment
+## HOKAS Node.js runtime
 
-The runtime is served separately at:
+The runtime is a standalone Node.js HTTP server in `runtime/server.mjs`. It is designed for HOKAS Node.js 26 and listens on the platform-provided `PORT`.
 
-- https://wasmdroid-runtime.pages.dev/
+- Runtime address: https://wasmdroid-mh-916ea8.subhub.tr/
+- Health check: https://wasmdroid-mh-916ea8.subhub.tr/healthz
+- WebSocket relay: `/wisp/`
+- Android image and snapshot files are streamed from the official WasmDroid v0.0.1 GitHub Release. They are not stored on the HOKAS server.
+- On first start, the server downloads and extracts the small official page archive into `runtime/dist`.
+- Cross-origin isolation headers are set on runtime responses so browser WebAssembly threading can work.
 
-Cloudflare Pages builds the packaged WasmDroid v7 local-run page from the official public GitHub Release. A Pages Worker adds the required cross-origin isolation headers, streams the Android image and snapshot assets from GitHub Releases, and provides a TCP-only Wisp relay.
+### HOKAS settings
 
-No Cloudflare R2 bucket or payment card is used. The Bolt dashboard remains a separate site.
+- Runtime: Node.js 26
+- Startup command: `npm start`
+- Environment variable: `PUBLIC_HOST=wasmdroid-mh-916ea8.subhub.tr`
+- No build command is required.
+
+After connecting the GitHub repository, use the repository root as the application directory. The server downloads its page assets on first launch, so outbound HTTPS access is required.
 
 ## Important scope and limits
 
 - The packaged runtime includes Android 17 / LineageOS 24 only. It is based on WasmDroid v7, not the current v11 hosted release.
 - Android itself runs locally in the browser through WebAssembly; this is not a streamed cloud phone.
-- The relay supports TCP on ports 80 and 443 only. It does not provide UDP and allows up to five concurrent TCP streams per browser connection.
-- The first run downloads roughly 1.3 GB of Android image and snapshot data. The browser stores the actual phone state locally.
+- The relay supports TCP on ports 80 and 443 only, blocks private/local destinations, and allows up to five concurrent TCP streams per browser connection. It does not provide UDP.
+- The first run downloads roughly 1.3 GB of Android image and snapshot data into the browser. Those large files are streamed from GitHub Releases; the browser stores the actual phone state locally.
 - The dashboard does not automatically apply its saved CPU or screen preferences. Choose the actual preset in the runtime and press Start.
 - The runtime cannot be embedded in an iframe because it requires cross-origin isolation.
 
-## Run the dashboard locally
+## Run locally
 
-Requires Node.js 22 or later.
+Requires Node.js 26 or later.
+
+```sh
+npm start
+```
+
+## Validate the dashboard
 
 ```sh
 npm ci
-npm run dev
-```
-
-## Validate
-
-```sh
 npm run typecheck
 npm run lint
 npm run build
