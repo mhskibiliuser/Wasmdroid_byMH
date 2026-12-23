@@ -146,11 +146,11 @@ function websocket(req,socket,head) {
       if(streams.size>=MAX_STREAMS){send(packet(4,id,Buffer.from([0x42])));return;}
       (async()=>{let address;try{address=await publicAddress(host);}catch{send(packet(4,id,Buffer.from([0x48])));return;}
         if(ended)return;
-        const conn=net.connect({host:address,port});streams.set(id,conn);
-        conn.on("connect",()=>{if(streams.get(id)!==conn)return;});
+        const conn=net.connect({host:address,port});const state={socket:conn,used:0};streams.set(id,state);
+        conn.on("connect",()=>{if(streams.get(id)!==state)return;});
         conn.on("data",d=>send(packet(2,id,d)));
         conn.on("error",()=>closeStream(id,3));
-        conn.on("close",()=>{if(streams.get(id)===conn)closeStream(id,2);});
+        conn.on("close",()=>{if(streams.get(id)===state)closeStream(id,2);});
       })();return;
     }
     if(!s)return;
