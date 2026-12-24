@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, AlertCircle, ArrowUpRight, Check, ChevronDown, CircleHelp, Cloud, Cpu, HardDrive, LayoutDashboard, LoaderCircle, LockKeyhole, Monitor, Power, RefreshCw, Server, Settings2, ShieldCheck, Smartphone, Wifi, X } from 'lucide-react';
+import { Activity, AlertCircle, ArrowUpRight, Check, CircleHelp, Cloud, Cpu, HardDrive, LayoutDashboard, LoaderCircle, LockKeyhole, Monitor, Power, RefreshCw, Server, Settings2, ShieldCheck, Smartphone, Wifi, X } from 'lucide-react';
 import { CloudroidApi, type Device, type Health } from './lib/api';
 
 const initialUrl = 'https://your-android-bridge.example';
