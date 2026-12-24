@@ -1,65 +1,40 @@
-# DroidCloud
+# DroidCloud Browser APK Lab
 
-DroidCloud is a browser-based dashboard for keeping named shortcuts and preferences for a self-hosted [WasmDroid](https://github.com/Aditya1404Sal/wasmdroid) runtime.
+DroidCloud is a small, Bolt-friendly launcher for the **Shiraz Browser Runner**.
 
-## HOKAS Node.js runtime
+## What actually runs
 
-The runtime is a standalone Node.js HTTP server in `runtime/server.mjs`. It is designed for HOKAS Node.js 26 and listens on the platform-provided `PORT`.
+The real APK runtime is the hosted Shiraz WebAssembly runner:
 
-- Runtime address: https://wasmdroid-mh-916ea8.subhub.tr/
-- Health check: https://wasmdroid-mh-916ea8.subhub.tr/healthz
-- WebSocket relay: `/wisp/`
-- Android image and snapshot files are streamed from the official WasmDroid v0.0.1 GitHub Release. They are not stored on the HOKAS server.
-- On first start, the server downloads and extracts the small official page archive into `runtime/dist`.
-- Cross-origin isolation headers are set on runtime responses so browser WebAssembly threading can work.
+- Runner: https://shiraz.foo/run/
+- Compatibility information: https://shiraz.foo/compatibility/
+- Source repository: https://github.com/spectre-oss/shiraz
 
-### HOKAS settings
+DroidCloud does not pretend to host an Android virtual machine. The launch buttons open the real Shiraz runner in a new tab, where the user selects an APK. APK processing happens in that runner's browser session; this dashboard does not receive or store APK files.
 
-- Runtime: Node.js 26
-- Startup command: `npm start`
-- Environment variable: `PUBLIC_HOST=wasmdroid-mh-916ea8.subhub.tr`
-- No build command is required.
+## Important limits
 
-After connecting the GitHub repository, use the repository root as the application directory. The server downloads its page assets on first launch, so outbound HTTPS access is required.
+This is **not a full Android phone or cloud emulator**. Shiraz's browser runner is experimental and focuses on supported pure-DEX and `arm64-v8a` APKs. It does not boot a complete Android OS, include a Play Store, or provide Google Play Services / Play Integrity. Some apps will not work, and demanding apps may run slowly.
 
-## Important scope and limits
+Check the upstream compatibility notes before relying on a particular app. Only run APKs you trust.
 
-- The packaged runtime includes Android 17 / LineageOS 24 only. It is based on WasmDroid v7, not the current v11 hosted release.
-- Android itself runs locally in the browser through WebAssembly; this is not a streamed cloud phone.
-- The relay supports TCP on ports 80 and 443 only, blocks private/local destinations, and allows up to five concurrent TCP streams per browser connection. It does not provide UDP.
-- The first run downloads roughly 1.3 GB of Android image and snapshot data into the browser. Those large files are streamed from GitHub Releases; the browser stores the actual phone state locally.
-- The dashboard does not automatically apply its saved CPU or screen preferences. Choose the actual preset in the runtime and press Start.
-- The runtime cannot be embedded in an iframe because it requires cross-origin isolation.
+## Why this project is Bolt-friendly
 
-## Android CLI experiment (separate runtime)
+- React + Vite frontend only.
+- No Android image downloads, VM host, Node runtime server, Docker, KVM, or external database required.
+- No cross-origin iframe or custom COOP/COEP response-header requirement for the dashboard.
+- The runtime is opened directly on its own supported origin instead of being incorrectly embedded.
 
-A separate, experimental Android CLI runner has been added under [`android-cli/`](android-cli/README.md). It is intentionally isolated from the existing WasmDroid/HOKAS runtime. It requires a Linux x86-64 host with Docker and working KVM; the current 256 MB HOKAS instance is not suitable. The runner has not yet been integration-tested on a KVM host. See its README for the hosted-device fallback and usage limits.
-
-## Run locally
-
-Requires Node.js 26 or later.
+## Development
 
 ```sh
-npm start
-```
-
-## Validate the dashboard
-
-```sh
-npm ci
+npm install
+npm run dev
+npm run build
 npm run typecheck
 npm run lint
-npm run build
 ```
 
-GitHub Actions runs these checks on pushes and pull requests to `main`.
+## Attribution
 
-## Storage and privacy
-
-Shortcut metadata is stored in `localStorage` under `droidcloud.devices.v1`. It is local to the browser profile and origin; it does not sync between devices and can be cleared with site data.
-
-The earlier Supabase migration granted anonymous visitors shared read/write/delete access to the same `devices` table. The dashboard no longer uses Supabase. If that old table was deployed, apply the follow-up migration in `supabase/migrations/20261223190000_lock_down_public_devices.sql` to remove the anonymous policies and grants.
-
-## License and attribution
-
-DroidCloud dashboard code is maintained in this repository. WasmDroid is an independent project; see its repository and legal page for its license and third-party attributions. Android is a trademark of Google LLC.
+DroidCloud is an independent launcher and is not affiliated with Shiraz. Shiraz is maintained by [spectre-oss](https://github.com/spectre-oss/shiraz) and is licensed under GPL-3.0-only. See the upstream repository for its license, notices, and third-party attributions. Android is a trademark of Google LLC.
