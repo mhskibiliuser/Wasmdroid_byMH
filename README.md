@@ -1,29 +1,8 @@
-# DroidCloud Browser APK Lab
+# Cloudroid
 
-DroidCloud is a small, Bolt-friendly launcher for the **Shiraz Browser Runner**.
+Cloudroid is a browser-based control panel for a separately hosted Android device service.
 
-## What actually runs
-
-The real APK runtime is the hosted Shiraz WebAssembly runner:
-
-- Runner: https://shiraz.foo/run/
-- Compatibility information: https://shiraz.foo/compatibility/
-- Source repository: https://github.com/spectre-oss/shiraz
-
-DroidCloud does not pretend to host an Android virtual machine. The launch buttons open the real Shiraz runner in a new tab, where the user selects an APK. APK processing happens in that runner's browser session; this dashboard does not receive or store APK files.
-
-## Important limits
-
-This is **not a full Android phone or cloud emulator**. Shiraz's browser runner is experimental and focuses on supported pure-DEX and `arm64-v8a` APKs. It does not boot a complete Android OS, include a Play Store, or provide Google Play Services / Play Integrity. Some apps will not work, and demanding apps may run slowly.
-
-Check the upstream compatibility notes before relying on a particular app. Only run APKs you trust.
-
-## Why this project is Bolt-friendly
-
-- React + Vite frontend only.
-- No Android image downloads, VM host, Node runtime server, Docker, KVM, or external database required.
-- No cross-origin iframe or custom COOP/COEP response-header requirement for the dashboard.
-- The runtime is opened directly on its own supported origin instead of being incorrectly embedded.
+**Important:** this repository is the dashboard only. It does not contain an Android emulator, host Android, or bypass app/platform compatibility restrictions. A compatible Android host and a small Cloudroid Bridge API must be deployed separately.
 
 ## Development
 
@@ -35,6 +14,23 @@ npm run typecheck
 npm run lint
 ```
 
-## Attribution
+## Connect a host
 
-DroidCloud is an independent launcher and is not affiliated with Shiraz. Shiraz is maintained by [spectre-oss](https://github.com/spectre-oss/shiraz) and is licensed under GPL-3.0-only. See the upstream repository for its license, notices, and third-party attributions. Android is a trademark of Google LLC.
+Open **Settings → Host connection** and enter the HTTPS base URL of a Cloudroid Bridge API. The dashboard expects:
+
+- `GET /api/health` → `{ "status": "ok", "provider": "..." }`
+- `GET /api/devices` → `{ "devices": [{ "id": "...", "name": "...", "status": "running|stopped|starting|error", "androidVersion": "...", "architecture": "...", "updatedAt": "..." }] }`
+- `POST /api/devices/:id/start`
+- `POST /api/devices/:id/stop`
+- `POST /api/devices/:id/reboot`
+
+The optional screen endpoint is `GET /api/devices/:id/screen` and should return an image stream suitable for an `img` element. APK installation is intentionally not wired to an assumed provider API: implement it in the bridge only if your host supports it and the use is permitted.
+
+The bridge must enforce authentication and authorization server-side, validate uploads, and never expose host credentials to the browser. The dashboard keeps the entered bearer token in memory only; refreshing clears it.
+
+## Security
+
+- Use HTTPS for the bridge.
+- Never put host root credentials or Docker socket access in this frontend.
+- Do not expose an unauthenticated ADB endpoint to the public internet.
+- This project does not implement emulator-detection evasion or platform-policy workarounds.
